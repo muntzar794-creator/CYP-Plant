@@ -33,18 +33,168 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 <section class="page" id="account"><article class="card"><h2>تفعيل حساب CYP</h2><p class="muted">أدخل كود التفعيل الذي يمنحك إياه مدير النظام. بعد التحقق يمكن ربط أكثر من نبتة بحسابك.</p><label>كود التفعيل</label><input id="activationCode" placeholder="CYP-XXXX-XXXX" dir="ltr"><button class="btn" id="activate">تفعيل الحساب</button><p id="activationResult" class="muted"></p><div class="warning">نموذج التفعيل هنا تجريبي فقط؛ لا يتحقق من الأكواد عبر خادم حقيقي ولا يحمي الحسابات بعد.</div></article></section>
 <footer>CYP · Care Your Plant</footer>
 </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <script>
-const $=id=>document.getElementById(id);
-let moisture=72, readings=[{v:58,t:Date.now()-3600000},{v:64,t:Date.now()-2700000},{v:61,t:Date.now()-1800000},{v:68,t:Date.now()-900000},{v:72,t:Date.now()}];
-let plants=['نبتتي'], activated=false;
-function stamp(t){return new Date(t).toLocaleString('ar-IQ',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})}
-function render(){let good=moisture>=35;$('percent').textContent=moisture+'%';$('ring').style.background=`conic-gradient(#23945e ${moisture}%,#e8f0eb 0)`;$('plantStatus').textContent=good?'● حالة جيدة':'● تحتاج إلى الماء';$('plantAdvice').textContent=good?'الرطوبة أعلى من حد التنبيه التجريبي.':'انخفضت الرطوبة عن الحد التجريبي؛ افحص التربة قبل الري.';$('updated').textContent=stamp(readings.at(-1)?.t||Date.now());$('readingCount').textContent=readings.length;$('plantCount').textContent=plants.length;$('miniHistory').innerHTML=readings.slice(-4).reverse().map(x=>`${stamp(x.t)} — <b>${x.v}%</b>`).join('<br>')||'لا توجد قراءات';$('historyList').innerHTML=readings.slice().reverse().map(x=>`<div class="plant"><b>${x.v}% رطوبة</b><small>${stamp(x.t)} · قراءة تجريبية</small></div>`).join('')||'<p class="muted">لا توجد قراءات.</p>';$('plantList').innerHTML=plants.map((p,i)=>`<div class="plant"><b>🌱 ${esc(p)}</b><small>${i===0?moisture+'% · النبتة الرئيسية':'بانتظار ربط حساس'}</small></div>`).join('');}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button,.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active')});
-$('newReading').onclick=()=>{moisture=Math.round(25+Math.random()*70);readings.push({v:moisture,t:Date.now()});render()};
-$('addPlant').onclick=()=>{let n=prompt('اسم النبتة الجديدة:');if(n&&n.trim()){plants.push(n.trim());render()}};
-$('clearHistory').onclick=()=>{if(confirm('مسح سجل القراءات؟')){readings=[];render()}};
-$('activate').onclick=()=>{let c=$('activationCode').value.trim();$('activationResult').textContent=c?'تم استلام الكود في الواجهة التجريبية. التحقق الحقيقي يحتاج ربط خادم CYP.':'يرجى إدخال كود التفعيل.'};
-$('sendQuestion').onclick=()=>{let q=$('question').value.trim();if(!q)return;let chat=$('chat');chat.insertAdjacentHTML('beforeend',`<div class="msg me">${esc(q)}</div><div class="msg">هذا رد تجريبي: أقدر أساعدك بمعلومات عامة عن الري والضوء والتربة. للحصول على تحليل مخصص، نحتاج معرفة نوع النبتة وربط CYP AI بالخادم وبيانات الحساسات.</div>`);$('question').value=''};
+
+const $ = id => document.getElementById(id);
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDIHFBwOUAYd3cnAyqZqY7Z8QOqHe0I0UI",
+  authDomain: "cyp-plant.firebaseapp.com",
+  databaseURL: "https://cyp-plant-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "cyp-plant",
+  storageBucket: "cyp-plant.firebasestorage.app",
+  messagingSenderId: "98681619833",
+  appId: "1:98681619833:web:eab260b754125e5b07dba8"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.database();
+
+let moisture = null;
+let readings = [];
+let plants = ['نبتتي'];
+let cypRef = null;
+
+function stamp(t) {
+  return new Date(t).toLocaleString('ar-IQ', {
+    hour: '2-digit', minute: '2-digit',
+    day: 'numeric', month: 'short'
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
+
+function render() {
+  const hasData = moisture !== null;
+  const good = hasData && moisture >= 35;
+
+  $('percent').textContent = hasData ? moisture + '%' : '--';
+  $('ring').style.background = hasData
+    ? `conic-gradient(#23945e ${moisture}%,#e8f0eb 0)`
+    : '#e8f0eb';
+
+  $('plantStatus').textContent = !hasData
+    ? '● بانتظار الحساس'
+    : good ? '● حالة جيدة' : '● تحتاج إلى الماء';
+
+  $('plantAdvice').textContent = !hasData
+    ? 'لم تصل قراءة من جهازك بعد.'
+    : good ? 'الرطوبة ضمن النطاق المحدد.'
+    : 'الرطوبة منخفضة؛ افحص التربة قبل الري.';
+
+  $('updated').textContent = readings.length
+    ? stamp(readings.at(-1).t) : '--';
+
+  $('readingCount').textContent = readings.length;
+  $('plantCount').textContent = plants.length;
+
+  $('miniHistory').innerHTML = readings.slice(-4).reverse()
+    .map(x => `${stamp(x.t)} — <b>${x.v}%</b>`)
+    .join('<br>') || 'بانتظار القراءات';
+
+  $('historyList').innerHTML = readings.slice().reverse()
+    .map(x => `<div class="plant"><b>${x.v}% رطوبة</b><small>${stamp(x.t)}</small></div>`)
+    .join('') || '<p class="muted">لا توجد قراءات.</p>';
+
+  $('plantList').innerHTML = plants.map(p =>
+    `<div class="plant"><b>🌱 ${esc(p)}</b><small>${hasData ? moisture + '%' : 'بانتظار الحساس'}</small></div>`
+  ).join('');
+}
+
+document.querySelectorAll('.nav button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.nav button,.page')
+      .forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    $(b.dataset.page).classList.add('active');
+  };
+});
+
+$('newReading').textContent = 'تحديث البيانات';
+$('newReading').onclick = () => {
+  if (cypRef) cypRef.once('value');
+};
+
+$('addPlant').onclick = () => {
+  const n = prompt('اسم النبتة الجديدة:');
+  if (n && n.trim()) {
+    plants.push(n.trim());
+    render();
+  }
+};
+
+$('clearHistory').onclick = () => {
+  if (confirm('مسح سجل العرض؟')) {
+    readings = [];
+    render();
+  }
+};
+
+$('activate').onclick = () => {
+  $('activationResult').textContent =
+    'التحقق الحقيقي من كود التفعيل يحتاج إعداد خادم CYP.';
+};
+
+$('sendQuestion').onclick = () => {
+  const q = $('question').value.trim();
+  if (!q) return;
+
+  $('chat').insertAdjacentHTML('beforeend',
+    `<div class="msg me">${esc(q)}</div>
+     <div class="msg">خدمة CYP AI ستُفعّل بعد ربط خادم الذكاء الاصطناعي.</div>`
+  );
+  $('question').value = '';
+};
+
+auth.signInAnonymously()
+  .then(credential => {
+    const uid = credential.user.uid;
+
+    $('userBadge').textContent = 'متصل بحساب CYP';
+
+    const connection = document.querySelector(
+      '.stats .stat:nth-child(3) b'
+    );
+    if (connection) connection.textContent = 'متصل بالسحابة';
+
+    cypRef = db.ref(`users/${uid}/plants/main/current`);
+
+    cypRef.on('value', snapshot => {
+      const data = snapshot.val();
+
+      if (data && Number.isFinite(Number(data.moisture))) {
+        moisture = Math.max(0, Math.min(100, Number(data.moisture)));
+
+        readings.push({
+          v: moisture,
+          t: Number(data.updatedAt) || Date.now()
+        });
+
+        if (readings.length > 100) readings.shift();
+      }
+
+      render();
+    }, error => {
+      $('userBadge').textContent = 'خطأ بالاتصال';
+      console.error(error);
+    });
+  })
+  .catch(error => {
+    $('userBadge').textContent = 'فشل تسجيل الدخول';
+    console.error(error);
+  });
+
 render();
+
 </script></body></html>
