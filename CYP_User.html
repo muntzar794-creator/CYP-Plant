@@ -1,48 +1,372 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#176b45"><title>CYP | Care Your Plant</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b45">
+<title>CYP | Care Your Plant</title>
+
 <style>
-:root{--g:#176b45;--g2:#23945e;--mint:#eaf6ef;--bg:#f4f8f5;--ink:#183329;--muted:#71847a;--line:#e2ebe5;--white:#fff;--red:#b94b42}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}
-header{background:linear-gradient(120deg,#145b3b,#23945e);color:white;padding:20px max(16px,calc((100% - 1050px)/2)) 25px}.top{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:10px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff22;display:grid;place-items:center;font-size:24px}.brand h1{margin:0;font-size:22px}.brand small{color:#d6eee0}.pill{border:1px solid #ffffff70;border-radius:30px;padding:7px 10px;font-size:11px}.welcome{margin-top:22px;color:#e1f3e8}.welcome b{display:block;color:white;font-size:21px;margin-bottom:5px}
-main{max-width:1050px;margin:-12px auto 35px;padding:0 14px}.nav{display:flex;gap:5px;padding:6px;background:white;border-radius:15px;box-shadow:0 5px 18px #173d2a0b;margin-bottom:15px;overflow:auto}.nav button{border:0;background:none;color:var(--muted);padding:11px 13px;border-radius:10px;white-space:nowrap;cursor:pointer}.nav button.active{background:var(--mint);color:var(--g);font-weight:bold}
-.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 18px #173d2a08}.card h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.btn{border:0;border-radius:11px;background:var(--g);color:white;padding:11px 14px;font-size:12px;cursor:pointer}.btn.alt{background:var(--mint);color:var(--g)}.btn.red{background:#fff0ee;color:var(--red)}.btn:disabled{opacity:.5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--g2) 72%,#e8f0eb 0);position:relative;flex:none}.ring:before{content:"";position:absolute;inset:10px;background:white;border-radius:50%}.ring div{z-index:1;text-align:center}.ring b{display:block;font-size:30px;color:var(--g)}.ring small{color:var(--muted);font-size:10px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.stat{padding:12px;background:#f7faf8;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.stat b{font-size:16px}.status{display:inline-block;padding:7px 10px;border-radius:20px;background:var(--mint);color:var(--g);font-size:12px;margin:8px 0}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);margin:6px 0 12px}label{font-size:12px;display:block}.plant{border:1px solid var(--line);padding:13px;border-radius:13px;margin:8px 0}.plant b{font-size:13px}.plant small{display:block;color:var(--muted);margin-top:5px}.code{font: bold 17px monospace;letter-spacing:1px;background:#f4f8f5;padding:13px;border-radius:10px;text-align:center;direction:ltr}
-.msg{padding:12px;border-radius:13px;background:#f2f6f3;margin:9px 0;font-size:13px;line-height:1.8}.msg.me{background:var(--mint);margin-right:22px}.warning{background:#fff8e9;border:1px solid #f4e5bd;color:#805b1a;padding:11px;border-radius:11px;font-size:11px;line-height:1.8;margin-top:12px}
-.hidden{display:none!important}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}.table th{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:15px}.ring{width:115px;height:115px}.welcome b{font-size:19px}} 
-</style></head>
+:root {
+  --green:#176b45;
+  --green2:#23945e;
+  --mint:#eaf6ef;
+  --bg:#f4f8f5;
+  --ink:#20352a;
+  --muted:#718078;
+  --white:#fff;
+  --red:#d94b4b;
+  --border:#e1ebe4;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+header {
+  background:linear-gradient(135deg,#176b45,#23945e);
+  color:white;
+  padding:24px 18px;
+}
+.header-inner {
+  max-width:1050px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.logo {font-size:25px;font-weight:bold}
+.logo small {
+  display:block;
+  font-size:12px;
+  opacity:.85;
+  margin-top:5px;
+}
+#userBadge {
+  background:#ffffff24;
+  padding:9px 13px;
+  border-radius:20px;
+  font-size:12px;
+}
+main {
+  max-width:1050px;
+  margin:20px auto;
+  padding:0 14px;
+}
+.nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:8px 0 15px;
+}
+.nav button {
+  white-space:nowrap;
+  border:1px solid var(--border);
+  background:white;
+  color:var(--green);
+  padding:11px 17px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.nav button.active {
+  background:var(--green);
+  color:white;
+}
+.page {display:none}
+.page.active {display:block}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:15px;
+  box-shadow:0 5px 20px #173c2410;
+}
+h2 {font-size:19px;margin:0 0 15px}
+.muted {color:var(--muted);font-size:13px;line-height:1.8}
+.dashboard {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:13px;
+}
+.stat {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+}
+.stat small {color:var(--muted)}
+.stat b {
+  display:block;
+  font-size:23px;
+  margin-top:12px;
+  color:var(--green);
+}
+.ring-wrap {
+  display:flex;
+  justify-content:center;
+  padding:15px;
+}
+.ring {
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#e8f0eb;
+  position:relative;
+}
+.ring:before {
+  content:"";
+  position:absolute;
+  width:145px;
+  height:145px;
+  background:white;
+  border-radius:50%;
+}
+.ring-content {
+  position:relative;
+  text-align:center;
+}
+.ring-content strong {font-size:32px;color:var(--green)}
+.ring-content small {display:block;color:var(--muted)}
+.status {font-weight:bold;margin:10px 0}
+input {
+  width:100%;
+  padding:13px;
+  margin:7px 0 14px;
+  border:1px solid #dce7df;
+  border-radius:10px;
+  font-size:15px;
+  outline:none;
+}
+input:focus {border-color:var(--green2)}
+label {font-size:13px;font-weight:bold}
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:12px 17px;
+  background:var(--green);
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+  margin:4px 2px;
+}
+.btn.secondary {background:var(--mint);color:var(--green)}
+.btn.danger {background:#fceeee;color:var(--red)}
+.btn:disabled {opacity:.5;cursor:not-allowed}
+.plant {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  margin:8px 0;
+  background:#fbfdfb;
+}
+.plant small {display:block;color:var(--muted);margin-top:7px}
+.warning {
+  background:#fff7e7;
+  border:1px solid #f1dfb8;
+  color:#795b20;
+  padding:12px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:12px;
+}
+.msg {
+  padding:12px;
+  background:var(--mint);
+  border-radius:12px;
+  margin:8px 0;
+  line-height:1.7;
+}
+.msg.me {background:#e9eefb}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  font-size:12px;
+}
+@media(max-width:600px) {
+  .header-inner {align-items:flex-start;flex-direction:column}
+  .card {padding:16px}
+}
+</style>
+</head>
+
 <body>
-<header><div class="top"><div class="brand"><div class="logo">🌱</div><div><h1>CYP</h1><small>Care Your Plant · اهتم بنباتك</small></div></div><span class="pill" id="userBadge">زائر</span></div><div class="welcome"><b>مرحباً بك في CYP</b>منصة ذكية لمتابعة نباتاتك من أي مكان.</div></header>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      🌱 CYP
+      <small>Care Your Plant · اهتم بنباتك</small>
+    </div>
+    <div id="userBadge">غير مسجل الدخول</div>
+  </div>
+</header>
+
 <main>
-<nav class="nav" id="nav">
-<button class="active" data-page="home">الرئيسية</button><button data-page="plants">نباتاتي</button><button data-page="ai">CYP AI</button><button data-page="history">السجل</button><button data-page="account">الحساب والتفعيل</button>
+
+<nav class="nav">
+  <button class="active" data-page="dashboard">الرئيسية</button>
+  <button data-page="plants">نباتاتي</button>
+  <button data-page="history">سجل القراءات</button>
+  <button data-page="account">حسابي</button>
+  <button data-page="assistant">CYP AI</button>
 </nav>
-<section class="page active" id="home">
-<div class="grid">
-<article class="card"><h2>حالة النبتة الرئيسية</h2><div class="row"><div><span class="status" id="plantStatus">● حالة جيدة</span><p class="muted" id="plantAdvice">الرطوبة ضمن النطاق التجريبي.</p><small class="muted">آخر تحديث: <span id="updated">الآن</span></small></div><div class="ring" id="ring"><div><b id="percent">72%</b><small>رطوبة التربة</small></div></div></div><div class="actions"><button class="btn" id="newReading">قراءة تجريبية جديدة</button></div></article>
-<article class="card"><h2>ملخص النظام</h2><div class="stats"><div class="stat"><small>النباتات</small><b id="plantCount">1</b></div><div class="stat"><small>الأجهزة المتصلة</small><b>0</b></div><div class="stat"><small>الاتصال</small><b>غير متصل</b></div><div class="stat"><small>القراءات</small><b id="readingCount">5</b></div></div><div class="warning">القراءات الحالية تجريبية. ربط NodeMCU والخادم لم يُنفّذ بعد.</div></article>
-</div><article class="card"><h2>آخر القراءات</h2><div id="miniHistory" class="muted"></div></article>
+
+<section class="page active" id="dashboard">
+
+  <article class="card">
+    <h2>🌱 حالة نبتتك الرئيسية</h2>
+    <p class="muted">بيانات الرطوبة القادمة من جهاز ESP8266.</p>
+
+    <div class="ring-wrap">
+      <div class="ring" id="ring">
+        <div class="ring-content">
+          <strong id="percent">--</strong>
+          <small>رطوبة التربة</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="status" id="plantStatus">● بانتظار الحساس</div>
+    <p class="muted" id="plantAdvice">
+      سجل الدخول وانتظر وصول قراءة الجهاز.
+    </p>
+  </article>
+
+  <div class="dashboard">
+    <div class="stat">
+      <small>آخر تحديث</small>
+      <b id="updated">--</b>
+    </div>
+    <div class="stat">
+      <small>عدد القراءات بالجلسة</small>
+      <b id="readingCount">0</b>
+    </div>
+    <div class="stat">
+      <small>حالة الاتصال</small>
+      <b id="connection">غير متصل</b>
+    </div>
+    <div class="stat">
+      <small>عدد النباتات</small>
+      <b id="plantCount">1</b>
+    </div>
+  </div>
+
+  <article class="card" style="margin-top:15px">
+    <h2>آخر القراءات</h2>
+    <div id="miniHistory" class="muted">بانتظار القراءات</div>
+    <button class="btn secondary" id="refresh">تحديث البيانات</button>
+  </article>
+
 </section>
-<section class="page" id="plants"><article class="card"><div class="row"><h2>نباتاتي</h2><button class="btn" id="addPlant">+ إضافة نبتة</button></div><div id="plantList"></div><p class="muted">يمكن للحساب الواحد إدارة عدة نباتات وأجهزة. إضافة النباتات هنا محلية للتجربة حتى ربط قاعدة البيانات.</p></article></section>
-<section class="page" id="ai"><article class="card"><h2>🌿 CYP AI – مساعد النباتات</h2><div class="status">مساعد تجريبي – غير متصل بواجهة ذكاء اصطناعي بعد</div><div id="chat"><div class="msg">أهلاً! أقدر أساعدك بمعلومات عامة عن العناية بالنباتات. عند ربط الخادم سأحلل قراءات الحساسات أيضاً.</div></div><label for="question">اكتب سؤالك</label><input id="question" placeholder="مثلاً: شكد تحتاج النبتة ماء؟"><button class="btn" id="sendQuestion">إرسال</button><div class="warning">هذه الواجهة حالياً تعرض ردوداً تجريبية فقط. يلزم إعداد خادم آمن وربط API لتفعيل الذكاء الاصطناعي الحقيقي.</div></article></section>
-<section class="page" id="history"><article class="card"><h2>سجل القراءات</h2><div id="historyList"></div><button class="btn alt" id="clearHistory">مسح السجل</button></article></section>
-<section class="page" id="account"><article class="card"><h2>تفعيل حساب CYP</h2><p class="muted">أدخل كود التفعيل الذي يمنحك إياه مدير النظام. بعد التحقق يمكن ربط أكثر من نبتة بحسابك.</p><label>كود التفعيل</label><input id="activationCode" placeholder="CYP-XXXX-XXXX" dir="ltr"><button class="btn" id="activate">تفعيل الحساب</button><p id="activationResult" class="muted"></p><div class="warning">نموذج التفعيل هنا تجريبي فقط؛ لا يتحقق من الأكواد عبر خادم حقيقي ولا يحمي الحسابات بعد.</div></article></section>
-<footer>CYP · Care Your Plant</footer>
+
+<section class="page" id="plants">
+  <article class="card">
+    <h2>🌿 نباتاتي</h2>
+    <p class="muted">النبات الرئيسي المرتبط بحساس CYP.</p>
+    <div id="plantList">
+      <div class="plant">🌱 نبتتي الرئيسية</div>
+    </div>
+  </article>
+</section>
+
+<section class="page" id="history">
+  <article class="card">
+    <h2>📊 سجل القراءات</h2>
+    <p class="muted">
+      القراءات التي وصلت أثناء فتح صفحة CYP.
+    </p>
+    <div id="historyList">لا توجد قراءات بعد.</div>
+    <button class="btn secondary" id="clearHistory">
+      مسح سجل العرض
+    </button>
+  </article>
+</section>
+
+<section class="page" id="account">
+
+  <article class="card">
+    <h2>🔐 حساب CYP</h2>
+    <p class="muted">
+      أنشئ حساباً أو سجّل الدخول للوصول إلى بيانات جهازك.
+    </p>
+
+    <label>البريد الإلكتروني</label>
+    <input id="email" type="email"
+      placeholder="name@example.com" dir="ltr"
+      autocomplete="email">
+
+    <label>كلمة المرور</label>
+    <input id="password" type="password"
+      placeholder="أدخل كلمة المرور"
+      autocomplete="current-password">
+
+    <button class="btn" id="register">إنشاء حساب</button>
+    <button class="btn secondary" id="login">تسجيل الدخول</button>
+    <button class="btn danger" id="logout">تسجيل الخروج</button>
+
+    <p id="authResult" class="muted"></p>
+    <p class="muted" id="accountEmail"></p>
+  </article>
+
+  <article class="card">
+    <h2>تفعيل حساب CYP</h2>
+    <p class="muted">
+      ربط الأجهزة بكود التفعيل سيُضاف بعد تجهيز نظام الربط الآمن.
+    </p>
+    <div class="warning">
+      نظام أكواد التفعيل غير مفعّل في هذه النسخة.
+    </div>
+  </article>
+
+</section>
+
+<section class="page" id="assistant">
+  <article class="card">
+    <h2>🤖 CYP AI</h2>
+    <p class="muted">
+      مساعدك لمعلومات العناية بالنباتات.
+    </p>
+
+    <div id="chat">
+      <div class="msg">
+        أهلاً بك في CYP! اكتب سؤالك عن النباتات.
+      </div>
+    </div>
+
+    <label>سؤالك</label>
+    <input id="question" placeholder="اكتب سؤالك هنا...">
+    <button class="btn" id="sendQuestion">إرسال</button>
+
+    <p class="muted">
+      هذه واجهة أولية، وليست متصلة بخدمة ذكاء اصطناعي حالياً.
+    </p>
+  </article>
+</section>
+
 </main>
+
+<footer>CYP · Care Your Plant 🌱</footer>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-
 const $ = id => document.getElementById(id);
 
+// Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDIHFBwOUAYd3cnAyqZqY7Z8QOqHe0I0UI",
+  apiKey: "AIzaSyDIHFBwOUAYd3cnAyZqYqZ7Y8OQqHe0I0UI",
   authDomain: "cyp-plant.firebaseapp.com",
   databaseURL: "https://cyp-plant-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "cyp-plant",
@@ -58,20 +382,27 @@ const db = firebase.database();
 
 let moisture = null;
 let readings = [];
-let plants = ['نبتتي'];
 let cypRef = null;
+let plants = ["نبتتي الرئيسية"];
+let currentUser = null;
+let currentListener = null;
 
 function stamp(t) {
-  return new Date(t).toLocaleString('ar-IQ', {
-    hour: '2-digit', minute: '2-digit',
-    day: 'numeric', month: 'short'
+  return new Date(t).toLocaleString("ar-IQ", {
+    hour:"2-digit",
+    minute:"2-digit",
+    day:"numeric",
+    month:"short"
   });
 }
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;',
-    '"':'&quot;', "'":'&#39;'
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   }[c]));
 }
 
@@ -79,122 +410,215 @@ function render() {
   const hasData = moisture !== null;
   const good = hasData && moisture >= 35;
 
-  $('percent').textContent = hasData ? moisture + '%' : '--';
-  $('ring').style.background = hasData
+  $("percent").textContent =
+    hasData ? moisture + "%" : "--";
+
+  $("ring").style.background = hasData
     ? `conic-gradient(#23945e ${moisture}%,#e8f0eb 0)`
-    : '#e8f0eb';
+    : "#e8f0eb";
 
-  $('plantStatus').textContent = !hasData
-    ? '● بانتظار الحساس'
-    : good ? '● حالة جيدة' : '● تحتاج إلى الماء';
+  $("plantStatus").textContent = !hasData
+    ? "● بانتظار الحساس"
+    : good ? "● حالة جيدة" : "● رطوبة منخفضة";
 
-  $('plantAdvice').textContent = !hasData
-    ? 'لم تصل قراءة من جهازك بعد.'
-    : good ? 'الرطوبة ضمن النطاق المحدد.'
-    : 'الرطوبة منخفضة؛ افحص التربة قبل الري.';
+  $("plantAdvice").textContent = !hasData
+    ? "لم تصل قراءة من جهازك بعد."
+    : good
+      ? "الرطوبة أعلى من حد التنبيه التجريبي."
+      : "الرطوبة منخفضة؛ افحص التربة قبل الري.";
 
-  $('updated').textContent = readings.length
-    ? stamp(readings.at(-1).t) : '--';
+  $("updated").textContent = readings.length
+    ? stamp(readings[readings.length - 1].t)
+    : "--";
 
-  $('readingCount').textContent = readings.length;
-  $('plantCount').textContent = plants.length;
+  $("readingCount").textContent = readings.length;
+  $("plantCount").textContent = plants.length;
 
-  $('miniHistory').innerHTML = readings.slice(-4).reverse()
-    .map(x => `${stamp(x.t)} — <b>${x.v}%</b>`)
-    .join('<br>') || 'بانتظار القراءات';
+  $("miniHistory").innerHTML =
+    readings.slice(-4).reverse().map(x =>
+      `${stamp(x.t)} — <b>${x.v}%</b>`
+    ).join("<br>") || "بانتظار القراءات";
 
-  $('historyList').innerHTML = readings.slice().reverse()
-    .map(x => `<div class="plant"><b>${x.v}% رطوبة</b><small>${stamp(x.t)}</small></div>`)
-    .join('') || '<p class="muted">لا توجد قراءات.</p>';
+  $("historyList").innerHTML =
+    readings.slice().reverse().map(x =>
+      `<div class="plant">
+        <b>${x.v}% رطوبة</b>
+        <small>${stamp(x.t)}</small>
+      </div>`
+    ).join("") || "لا توجد قراءات بعد.";
 
-  $('plantList').innerHTML = plants.map(p =>
-    `<div class="plant"><b>🌱 ${esc(p)}</b><small>${hasData ? moisture + '%' : 'بانتظار الحساس'}</small></div>`
-  ).join('');
+  $("plantList").innerHTML = plants.map(p =>
+    `<div class="plant">
+      <b>🌱 ${esc(p)}</b>
+      <small>${hasData ? moisture + "%" : "بانتظار الحساس"}</small>
+    </div>`
+  ).join("");
 }
 
-document.querySelectorAll('.nav button').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('.nav button,.page')
-      .forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    $(b.dataset.page).classList.add('active');
-  };
+// Navigation
+document.querySelectorAll(".nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav button,.page")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+    $(button.dataset.page).classList.add("active");
+  });
 });
 
-$('newReading').textContent = 'تحديث البيانات';
-$('newReading').onclick = () => {
-  if (cypRef) cypRef.once('value');
-};
+// Create account
+$("register").onclick = async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-$('addPlant').onclick = () => {
-  const n = prompt('اسم النبتة الجديدة:');
-  if (n && n.trim()) {
-    plants.push(n.trim());
-    render();
+  if (!email || password.length < 6) {
+    $("authResult").textContent =
+      "أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل.";
+    return;
+  }
+
+  try {
+    $("authResult").textContent = "جارٍ إنشاء الحساب...";
+    await auth.createUserWithEmailAndPassword(email, password);
+    $("authResult").textContent = "تم إنشاء الحساب بنجاح.";
+  } catch (error) {
+    $("authResult").textContent = "تعذر إنشاء الحساب: " + error.message;
   }
 };
 
-$('clearHistory').onclick = () => {
-  if (confirm('مسح سجل العرض؟')) {
-    readings = [];
-    render();
+// Login
+$("login").onclick = async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    $("authResult").textContent =
+      "أدخل البريد الإلكتروني وكلمة المرور.";
+    return;
+  }
+
+  try {
+    $("authResult").textContent = "جارٍ تسجيل الدخول...";
+    await auth.signInWithEmailAndPassword(email, password);
+    $("authResult").textContent = "تم تسجيل الدخول بنجاح.";
+  } catch (error) {
+    $("authResult").textContent = "تعذر تسجيل الدخول: " + error.message;
   }
 };
 
-$('activate').onclick = () => {
-  $('activationResult').textContent =
-    'التحقق الحقيقي من كود التفعيل يحتاج إعداد خادم CYP.';
+// Logout
+$("logout").onclick = async () => {
+  try {
+    await auth.signOut();
+    $("authResult").textContent = "تم تسجيل الخروج.";
+  } catch (error) {
+    $("authResult").textContent = error.message;
+  }
 };
 
-$('sendQuestion').onclick = () => {
-  const q = $('question').value.trim();
-  if (!q) return;
+// Firebase account state
+auth.onAuthStateChanged(user => {
+  currentUser = user;
 
-  $('chat').insertAdjacentHTML('beforeend',
-    `<div class="msg me">${esc(q)}</div>
-     <div class="msg">خدمة CYP AI ستُفعّل بعد ربط خادم الذكاء الاصطناعي.</div>`
+  if (currentListener && cypRef) {
+    cypRef.off("value", currentListener);
+  }
+
+  currentListener = null;
+  cypRef = null;
+  moisture = null;
+  readings = [];
+
+  if (!user) {
+    $("userBadge").textContent = "غير مسجل الدخول";
+    $("connection").textContent = "غير متصل";
+    $("accountEmail").textContent = "";
+    render();
+    return;
+  }
+
+  $("userBadge").textContent = "متصل بحساب CYP";
+  $("accountEmail").textContent = "الحساب: " + user.email;
+  $("connection").textContent = "جارٍ الاتصال";
+
+  // Each account reads only its own data
+  cypRef = db.ref(
+    "users/" + user.uid + "/plants/main/current"
   );
-  $('question').value = '';
-};
 
-auth.signInAnonymously()
-  .then(credential => {
-    const uid = credential.user.uid;
+  currentListener = snapshot => {
+    const data = snapshot.val();
 
-    $('userBadge').textContent = 'متصل بحساب CYP';
+    if (data && Number.isFinite(Number(data.moisture))) {
+      moisture = Math.max(
+        0,
+        Math.min(100, Number(data.moisture))
+      );
 
-    const connection = document.querySelector(
-      '.stats .stat:nth-child(3) b'
-    );
-    if (connection) connection.textContent = 'متصل بالسحابة';
+      const time = Number(data.updatedAt) || Date.now();
 
-    cypRef = db.ref(`users/${uid}/plants/main/current`);
+      const last = readings[readings.length - 1];
 
-    cypRef.on('value', snapshot => {
-      const data = snapshot.val();
-
-      if (data && Number.isFinite(Number(data.moisture))) {
-        moisture = Math.max(0, Math.min(100, Number(data.moisture)));
-
+      // Avoid adding duplicate values for the same update
+      if (!last || last.t !== time) {
         readings.push({
           v: moisture,
-          t: Number(data.updatedAt) || Date.now()
+          t: time
         });
-
-        if (readings.length > 100) readings.shift();
       }
 
-      render();
-    }, error => {
-      $('userBadge').textContent = 'خطأ بالاتصال';
-      console.error(error);
-    });
-  })
-  .catch(error => {
-    $('userBadge').textContent = 'فشل تسجيل الدخول';
-    console.error(error);
+      if (readings.length > 100) {
+        readings.shift();
+      }
+
+      $("connection").textContent = "متصل بالسحابة";
+    } else {
+      $("connection").textContent = "بانتظار بيانات الجهاز";
+    }
+
+    render();
+  };
+
+  cypRef.on("value", currentListener, error => {
+    $("connection").textContent = "خطأ بالاتصال";
+    console.error("Firebase read error:", error);
   });
+});
+
+// Refresh
+$("refresh").onclick = () => {
+  if (cypRef) {
+    cypRef.once("value");
+  } else {
+    $("authResult").textContent = "سجّل الدخول أولاً.";
+  }
+};
+
+// Clear displayed history only
+$("clearHistory").onclick = () => {
+  readings = [];
+  render();
+};
+
+// AI demo interface
+$("sendQuestion").onclick = () => {
+  const q = $("question").value.trim();
+  if (!q) return;
+
+  $("chat").insertAdjacentHTML(
+    "beforeend",
+    `<div class="msg me">${esc(q)}</div>
+     <div class="msg">
+       مساعد CYP AI غير متصل بالخادم حالياً.
+       ستتوفر الإجابات الذكية بعد إعداد الخدمة.
+     </div>`
+  );
+
+  $("question").value = "";
+};
 
 render();
+</script>
 
-</script></body></html>
+</body>
+</html>
